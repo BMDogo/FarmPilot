@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /app/
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://farmpilot-lime.vercel.app/sitemap.xml
