@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FarmPilot App | Farm Dashboard</title>
+    <meta
+      name="description"
+      content="Private FarmPilot poultry farm management workspace."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#14532d" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/app/css/app.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div id="authScreen" class="auth-screen">
+      <div class="auth-brand">
+        <span class="brand-mark">F</span><b>FarmPilot</b>
+      </div>
+      <div class="auth-card">
+        <span class="eyebrow">YOUR FARM WORKSPACE</span>
+        <h1 id="authTitle">Welcome back</h1>
+        <p class="muted" id="authSubtitle">
+          Sign in to manage your poultry operation.
+        </p>
+        <form id="authForm">
+          <div id="nameField" class="hidden">
+            <label for="fullName">Full name</label
+            ><input id="fullName" autocomplete="name" />
+          </div>
+          <label for="email">Email address</label
+          ><input id="email" type="email" required autocomplete="email" /><label
+            for="password"
+            >Password</label
+          ><input
+            id="password"
+            type="password"
+            required
+            minlength="6"
+            autocomplete="current-password"
+          /><button class="primary full" id="authSubmit">Sign in</button>
+        </form>
+        <p class="auth-switch">
+          <span id="switchText">New to FarmPilot?</span>
+          <button id="switchMode" class="link-btn">Create account</button>
+        </p>
+        <p class="tiny muted">
+          Your farm data is private to your signed-in account. Use your own
+          trusted device and keep your password secure.
+        </p>
+        <div id="authMessage" class="message" role="status"></div>
+      </div>
+      <a class="back-link" href="/">← Back to FarmPilot website</a>
+    </div>
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <a class="side-brand" href="#"
+          ><span class="brand-mark">F</span><b>FarmPilot</b></a
+        >
+        <div class="farm-select-wrap">
+          <small>ACTIVE FARM</small
+          ><select id="farmSelect" aria-label="Select farm"></select
+          ><button id="addFarmBtn" class="add-farm">＋ Add another farm</button>
+        </div>
+        <nav class="side-nav" id="sideNav">
+          <button class="nav-item active" data-view="dashboard">
+            ▦ <span>Overview</span></button
+          ><button class="nav-item" data-view="flocks">
+            🐣 <span>Flocks</span></button
+          ><button class="nav-item" data-view="inventory">
+            ▤ <span>Inventory</span></button
+          ><button class="nav-item" data-view="production">
+            🥚 <span>Egg production</span></button
+          ><button class="nav-item" data-view="sales">
+            ↗ <span>Sales</span></button
+          ><button class="nav-item" data-view="expenses">
+            ₦ <span>Expenses</span></button
+          ><button class="nav-item" data-view="reports">
+            ▥ <span>Reports</span>
+          </button>
+        </nav>
+        <div class="side-bottom">
+          <div class="user-chip">
+            <span class="avatar" id="userInitial">U</span>
+            <div><b id="userEmail">User</b><small>Farm account</small></div>
+          </div>
+          <button id="themeBtn" class="side-action">
+            ◐ <span>Toggle appearance</span></button
+          ><button id="logoutBtn" class="side-action">
+            ↪ <span>Sign out</span>
+          </button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button id="mobileMenu" class="icon-btn" aria-label="Open menu">
+            ☰
+          </button>
+          <div>
+            <small id="dateLabel"></small>
+            <h2 id="pageTitle">Overview</h2>
+          </div>
+          <div class="top-actions">
+            <span class="secure-label">● Secure workspace</span
+            ><button
+              class="icon-btn"
+              id="topThemeBtn"
+              aria-label="Toggle theme"
+            >
+              ◐
+            </button>
+          </div>
+        </header>
+        <section class="content">
+          <div id="notice" class="notice hidden" role="status"></div>
+          <div id="viewRoot"></div>
+        </section>
+        <footer class="app-footer">
+          FarmPilot · Keep your records clear.
+          <span>Data is scoped to your selected farm.</span>
+        </footer>
+      </main>
+    </div>
+    <div
+      id="modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modalTitle">Add record</h3>
+          <button id="closeModal" class="icon-btn" aria-label="Close">×</button>
+        </div>
+        <form id="recordForm">
+          <div id="formFields" class="form-grid"></div>
+          <div class="modal-actions">
+            <button type="button" class="secondary" id="cancelModal">
+              Cancel</button
+            ><button type="submit" class="primary" id="saveRecord">
+              Save record
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="/app/js/config.js"></script>
+    <script src="/app/js/app.js"></script>
+  </body>
+</html>
