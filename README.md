@@ -33,7 +33,7 @@ Because the app uses root-relative paths, serve the project from its root using 
 2. Import the repository into Vercel as a static site.
 3. Use the project root as the Root Directory and no build command is required.
 4. Add your production domain and configure Supabase Auth Site URL / redirect allow-list.
-5. Replace every `https://YOUR-DOMAIN.com` placeholder in canonical tags, Open Graph tags, `robots.txt` and `sitemap.xml`.
+5. Replace every `(https://farmpilot-lime.vercel.app/)` placeholder in canonical tags, Open Graph tags, `robots.txt` and `sitemap.xml`.
 6. Replace `SUPPORT-EMAIL@example.com` in `contact.html` with your real support address.
 7. Replace legal placeholders in Privacy and Terms pages after legal review.
 
